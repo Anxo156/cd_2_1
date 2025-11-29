@@ -9,13 +9,13 @@ body {
     font-family: 'Arial', sans-serif;
     line-height: 1.6;
     color: #333;
-    background-color: #f4f4f4;
+    background-color: blue;
 }
 
 /* Header y navegación */
 header {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
+    color: black;
     padding: 1rem 0;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
     position: fixed;
