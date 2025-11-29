@@ -3,110 +3,599 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Portfolio - Control de Versiones</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>Anxo Pedrouzo - Portfolio Interactivo</title>
+    <!-- Importamos fuentes modernas -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==================================== */
+        /* 🚀 Reset y Configuración Base */
+        /* ==================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Variables CSS - Tema Claro (Por defecto) */
+            --primary-color: #4a00e0;
+            --secondary-color: #8e2de2;
+            --accent-color: #ffc107;
+            --text-color: #212529;
+            --bg-color: #f5f5f5;
+            --card-bg: #ffffff;
+            --max-width: 1200px;
+            --nav-bg: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Variables CSS - Tema Oscuro */
+        body.dark-mode {
+            --primary-color: #8e2de2;
+            --secondary-color: #4a00e0;
+            --accent-color: #ffd700;
+            --text-color: #f1f1f1;
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --nav-bg: linear-gradient(135deg, #1f1c2c 0%, #928dab 100%);
+            --shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            scroll-behavior: smooth;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* ==================================== */
+        /* 🔝 Header y Navegación */
+        /* ==================================== */
+        header {
+            background: var(--nav-bg);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: padding 0.3s ease, background 0.3s ease;
+        }
+
+        /* Clase para cuando se hace scroll */
+        header.scrolled {
+            padding: 0.5rem 0;
+            opacity: 0.95;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        nav h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Botón de Tema */
+        #theme-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 0.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        #theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: rotate(15deg);
+        }
+
+        /* ==================================== */
+        /* 🏠 Main Content y Animaciones */
+        /* ==================================== */
+        main {
+            margin-top: 80px;
+            max-width: var(--max-width);
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 2rem;
+            overflow-x: hidden; /* Previene scroll horizontal por animaciones */
+        }
+
+        /* Clases para animación de entrada */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        section {
+            margin: 3rem 0;
+            padding: 2.5rem;
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            border-bottom: 3px solid var(--secondary-color);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        /* ==================================== */
+        /* ✨ Sección Hero */
+        /* ==================================== */
+        .hero {
+            text-align: center;
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+            color: white;
+            padding: 5rem 2rem;
+            border-radius: 0 0 20px 20px;
+            margin-top: 0; /* Ajuste para pegar al header */
+        }
+
+        .hero h2 {
+            color: white;
+            border-bottom: 3px solid var(--accent-color);
+        }
+
+        #cta-button {
+            background-color: var(--accent-color);
+            color: #333;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        #cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        /* ==================================== */
+        /* 👤 Sobre Mí */
+        /* ==================================== */
+        .sobre-mi-content {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .profile-photo {
+            border-radius: 50%;
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border: 5px solid var(--primary-color);
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-photo:hover {
+            transform: scale(1.05) rotate(3deg);
+        }
+
+        .bio {
+            flex: 1;
+        }
+
+        /* ==================================== */
+        /* 💼 Proyectos */
+        /* ==================================== */
+        .proyectos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .proyecto-card {
+            background: var(--bg-color);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .proyecto-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border-color: var(--primary-color);
+        }
+
+        .tech-tag {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin: 0.5rem 0.3rem 0 0;
+            transition: background 0.3s;
+        }
+        
+        .tech-tag:hover {
+            background: var(--secondary-color);
+        }
+
+        /* ==================================== */
+        /* 📧 Formulario */
+        /* ==================================== */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        button[type="submit"] {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.3s ease;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        /* Mensaje de éxito del formulario */
+        #form-message {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+            font-weight: bold;
+        }
+        .success-msg {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        /* ==================================== */
+        /* 📱 Responsive */
+        /* ==================================== */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column-reverse;
+                gap: 1rem;
+                width: 100%;
+            }
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .sobre-mi-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
 </head>
 <body>
-    <header>
+    <header id="main-header">
         <nav>
             <h1>Anxo Pedrouzo</h1>
-            <ul>
-                <li><a href="#inicio">Inicio</a></li>
-                <li><a href="#sobre-mi">Sobre mí</a></li>
-                <li><a href="#proyectos">Proyectos</a></li>
-                <li><a href="#contacto">Contacto</a></li>
-            </ul>
+            <div class="nav-container">
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#sobre-mi">Sobre mí</a></li>
+                    <li><a href="#proyectos">Proyectos</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+                <!-- Botón de Modo Oscuro -->
+                <button id="theme-toggle" aria-label="Cambiar tema">
+                    🌙
+                </button>
+            </div>
         </nav>
     </header>
 
     <main>
-        <section id="inicio" class="hero">
-            <h2>¡Hola! Soy Anxo Pedrouzo, un estudiante de DAW</h2>
-            <p>Bienvenido a mi portfolio digital  en donde muestro mis proyectos y habilidades en desarrollo web.</p>
+        <!-- Sección Hero con ID para el saludo dinámico -->
+        <section id="inicio" class="hero reveal">
+            <h2 id="greeting">¡Hola! Soy Anxo Pedrouzo</h2>
+            <p>Estudiante de DAW apasionado por el desarrollo web Full Stack.</p>
             <button id="cta-button">Ver mis proyectos</button>
         </section>
 
-        <section id="sobre-mi">
+        <section id="sobre-mi" class="reveal">
             <h2>Sobre mí</h2>
             <div class="sobre-mi-content">
-                <img src="perfil.png" alt="Mi foto" class="profile-photo">
+                <!-- Placeholder de imagen -->
+                <img src="https://via.placeholder.com/200" alt="Foto de Anxo" class="profile-photo">
                 <div class="bio">
                     <p>Soy estudiante del ciclo formativo de <strong>Desarrollo de Aplicaciones Web (DAW)</strong>.</p>
-                    <p>Me apasiona la tecnología y estoy aprendiendo sobre desarrollo frontend y backend.</p>
-                    <h3>Tecnologías que estoy aprendiendo:</h3>
+                    <p>Me enfoco en crear experiencias digitales limpias y eficientes.</p>
+                    <h3>Stack Tecnológico:</h3>
                     <ul>
-                        <li>HTML5 & CSS3</li>
-                        <li>JavaScript</li>
-                        <li>Control de versiones con Git</li>
-                        <li>Despliegue de aplicaciones</li>
+                        <li>HTML5 & CSS3 (Flexbox/Grid)</li>
+                        <li>JavaScript (ES6+)</li>
+                        <li>Git & GitHub</li>
+                        <li>Java & Spring Boot (Backend)</li>
                     </ul>
                 </div>
             </div>
         </section>
 
-        <section id="proyectos">
+        <section id="proyectos" class="reveal">
             <h2>Mis Proyectos</h2>
             <div class="proyectos-grid">
                 <div class="proyecto-card">
-                    <h3>🌐 Primera Página Web</h3>
-                    <p>Mi primera página HTML con CSS básico.</p>
+                    <h3>🌐 Portfolio Personal</h3>
+                    <p>Este mismo sitio web, construido con HTML5 semántico, CSS moderno y JavaScript.</p>
                     <span class="tech-tag">HTML</span>
                     <span class="tech-tag">CSS</span>
+                    <span class="tech-tag">JS</span>
                 </div>
                 
                 <div class="proyecto-card">
-                    <h3>📝 Formulario de Contacto</h3>
-                    <p>Formulario interactivo con validación JavaScript.</p>
-                    <span class="tech-tag">HTML</span>
-                    <span class="tech-tag">CSS</span>
+                    <h3>📝 Gestor de Tareas</h3>
+                    <p>Aplicación web para gestionar tareas pendientes con LocalStorage.</p>
                     <span class="tech-tag">JavaScript</span>
+                    <span class="tech-tag">DOM</span>
                 </div>
 
                 <div class="proyecto-card">
-                    <h3>📝 Formulario de Anxo</h3>
-                    <p>Prueba para el index.html.</p>
-                    <span class="tech-tag">Prueba1</span>
-                    <span class="tech-tag">Prueba2</span>
-                    <span class="tech-tag">Prueba3</span>
+                    <h3>🎮 Juego de Memoria</h3>
+                    <p>Un minijuego de cartas para entrenar la memoria visual.</p>
+                    <span class="tech-tag">Lógica</span>
+                    <span class="tech-tag">Eventos</span>
                 </div>
-                
-                <div class="proyecto-card">
-                    <h3>🎮 Próximo Proyecto</h3>
-                    <p>¡Próximamente! Trabajando en algo increíble...</p>
-                    <span class="tech-tag">En desarrollo</span>
-                </div>
-                
             </div>
         </section>
 
-        <section id="contacto">
+        <section id="contacto" class="reveal">
             <h2>Contacto</h2>
-            <form class="contact-form">
+            <form class="contact-form" id="contactForm">
                 <div class="form-group">
                     <label for="nombre">Nombre:</label>
-                    <input type="text" id="nombre" name="nombre" required>
+                    <input type="text" id="nombre" name="nombre" placeholder="Tu nombre..." required>
                 </div>
                 
                 <div class="form-group">
                     <label for="email">Email:</label>
-                    <input type="email" id="email" name="email" required>
+                    <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" required>
                 </div>
                 
                 <div class="form-group">
                     <label for="mensaje">Mensaje:</label>
-                    <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+                    <textarea id="mensaje" name="mensaje" rows="5" placeholder="¿En qué puedo ayudarte?" required></textarea>
                 </div>
                 
                 <button type="submit">Enviar mensaje</button>
+                <div id="form-message"></div>
             </form>
         </section>
     </main>
 
-    <footer>
-        <p>&copy; 2025 Mi Portfolio - Estudiante DAW. Proyecto para práctica de Git.</p>
+    <footer style="text-align: center; padding: 2rem; margin-top: 2rem; background: var(--nav-bg); color: white;">
+        <p>&copy; 2025 Anxo Pedrouzo. Desarrollado con 💜 y café.</p>
     </footer>
 
-    <script src="script.js"></script>
+    <!-- LÓGICA JAVASCRIPT -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. MODO OSCURO (Dark Mode)
+            const themeToggle = document.getElementById('theme-toggle');
+            const body = document.body;
+            
+            // Comprobar si hay una preferencia guardada
+            const currentTheme = localStorage.getItem('theme');
+            if (currentTheme === 'dark') {
+                body.classList.add('dark-mode');
+                themeToggle.textContent = '☀️';
+            }
+
+            themeToggle.addEventListener('click', () => {
+                body.classList.toggle('dark-mode');
+                
+                // Cambiar icono y guardar preferencia
+                if (body.classList.contains('dark-mode')) {
+                    themeToggle.textContent = '☀️';
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    themeToggle.textContent = '🌙';
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+
+            // 2. SALUDO DINÁMICO (Según la hora)
+            const greetingElement = document.getElementById('greeting');
+            const hour = new Date().getHours();
+            let greetingText = "¡Hola!";
+
+            if (hour >= 6 && hour < 12) {
+                greetingText = "¡Buenos días!";
+            } else if (hour >= 12 && hour < 20) {
+                greetingText = "¡Buenas tardes!";
+            } else {
+                greetingText = "¡Buenas noches!";
+            }
+            
+            // Mantenemos el nombre, solo cambiamos el saludo
+            greetingElement.textContent = `${greetingText} Soy Anxo Pedrouzo`;
+
+            // 3. SCROLL SUAVE PARA EL BOTÓN CTA
+            document.getElementById('cta-button').addEventListener('click', () => {
+                document.getElementById('proyectos').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            // 4. ANIMACIÓN AL HACER SCROLL (Intersection Observer)
+            const revealElements = document.querySelectorAll('.reveal');
+
+            const revealOnScroll = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 }); // Se activa cuando el 10% del elemento es visible
+
+            revealElements.forEach(el => revealOnScroll.observe(el));
+
+            // 5. NAVBAR DINÁMICO
+            const header = document.getElementById('main-header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // 6. VALIDACIÓN DE FORMULARIO
+            const form = document.getElementById('contactForm');
+            const formMessage = document.getElementById('form-message');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault(); // Evita que la página se recargue
+
+                // Simulación de envío (Aquí iría tu llamada al servidor/API)
+                const nombre = document.getElementById('nombre').value;
+                
+                // Mostrar feedback visual
+                const btn = form.querySelector('button');
+                const originalText = btn.textContent;
+                
+                btn.textContent = 'Enviando...';
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.disabled = false;
+                    
+                    // Mostrar mensaje de éxito
+                    formMessage.style.display = 'block';
+                    formMessage.className = 'success-msg';
+                    formMessage.textContent = `¡Gracias ${nombre}! He recibido tu mensaje correctamente.`;
+                    
+                    // Limpiar formulario
+                    form.reset();
+
+                    // Ocultar mensaje después de 5 segundos
+                    setTimeout(() => {
+                        formMessage.style.display = 'none';
+                    }, 5000);
+                }, 1500); // Simula 1.5 segundos de retraso de red
+            });
+        });
+    </script>
 </body>
 </html>
 
